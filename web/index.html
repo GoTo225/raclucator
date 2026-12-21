@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raclucator</title>
+<meta name="description" content="Plan a raclette evening: who is coming, what goes into the pan, and how much to buy.">
+<meta name="theme-color" content="#FFF6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D0D14" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/bricolage_800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg id="symbols" width="0" height="0" aria-hidden="true"></svg>
+
+<header id="top">
+  <button id="open-guests" class="guests" type="button">
+    <span class="mini" aria-hidden="true"></span>
+    <span class="who" aria-hidden="true"><b></b><small></small></span>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10L12 15L17 10"/></svg>
+  </button>
+  <button id="ask" class="tool" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H18Q20.5 4 20.5 6.5V14Q20.5 16.5 18 16.5H12L7.5 20.5V16.5H6Q3.5 16.5 3.5 14V6.5Q3.5 4 6 4Z"/><path d="M8.5 10.5L11 13L15.5 8"/></svg></button>
+  <button id="open-settings" class="tool" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H9M15 7H20M4 17H11M17 17H20"/><circle cx="12" cy="7" r="2.7"/><circle cx="14" cy="17" r="2.7"/></svg></button>
+</header>
+
+<main>
+  <h1 class="unseen"></h1>
+  <div id="pan" class="scene" role="group"></div>
+  <div class="controls">
+    <fieldset id="tabs" class="choice"><legend class="unseen"></legend></fieldset>
+    <div id="tiles"></div>
+  </div>
+</main>
+
+<section id="list">
+  <div id="grab">
+    <span class="handle" aria-hidden="true"></span>
+    <div class="summary">
+      <strong id="amount"></strong>
+      <span class="note"><b></b><span></span></span>
+      <button id="toggle-list" type="button" aria-controls="basket"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14L12 9L17 14"/></svg></button>
+    </div>
+  </div>
+  <div id="basket">
+    <div class="progress">
+      <span id="for"></span>
+      <div class="bar" aria-hidden="true"><div class="fill"><div class="wave"></div></div></div>
+      <b id="basket-count" role="status"></b>
+    </div>
+    <div class="paper">
+      <h2 class="unseen"></h2>
+      <div id="items"></div>
+      <button id="share" class="primary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7L12 3L16.5 7M5 12V19Q5 21 7 21H17Q19 21 19 19V12"/></svg><span></span></button>
+    </div>
+  </div>
+</section>
+
+<dialog id="guests" aria-labelledby="guests-title">
+  <div class="drag"><span class="handle" aria-hidden="true"></span></div>
+  <div class="body">
+    <div class="heading"><h2 id="guests-title" tabindex="-1" autofocus></h2><span class="chip" role="status"></span></div>
+    <div id="table" class="scene" role="group"></div>
+    <div id="counters" class="counters"></div>
+    <button id="close-guests" class="primary" type="button"></button>
+  </div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="bar-top">
+    <button id="close-settings" class="tool" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6L8.5 12L14.5 18"/></svg></button>
+    <h2 id="settings-title" tabindex="-1" autofocus></h2>
+  </div>
+  <div class="page">
+    <h3 id="language-title"></h3>
+    <fieldset id="languages" class="choice" aria-labelledby="language-title"></fieldset>
+    <h3 id="amounts-title"></h3><small id="amounts-note"></small>
+    <div id="amounts" class="counters"></div>
+    <h3 id="portions-title"></h3><small id="portions-note"></small>
+    <div id="portions" class="counters"></div>
+    <button id="reset" class="tonal" type="button"></button>
+  </div>
+</dialog>
+
+<dialog id="meat" aria-labelledby="meat-title" aria-describedby="meat-text">
+  <div class="meats" aria-hidden="true"></div>
+  <h2 id="meat-title"></h2>
+  <p id="meat-text"></p>
+  <div class="answers"><button id="keep-meat" class="plain" type="button"></button><button id="remove-meat" class="primary" type="button"></button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Raclucator for the web
+
+The Raclucator app as an installable web app that works offline. Plain JavaScript, SVG and CSS, no dependencies, no build.
+It asks no other server for anything. Only the WhatsApp button opens a page outside (wa.me), when it is tapped.
+
+## Run and test
+
+Needs Node 22 or newer.
+
+    npm start        # http://localhost:8080, other port: npm start 9000
+    npm test
+
+After a visit the browser uses its offline copy. While working on the app, tick "Bypass for network" in Chrome's developer
+tools (Application, Service workers).
+
+## Change
+
+- `js/plan.js` is the calculation, the same as `RaclettePlan.kt` in the Android app. `js/text.js` has the texts of `strings.xml`.
+- `npm run art` takes the drawings from `../design/one-screen-flow.dc.html` into `js/art.js`.
+- `npm run icons` makes the icons from `../design/app-icon.svg` (needs Chrome or Edge).
+- `npm run stamp` last, after every change: it gives `sw.js` a new version, so installed apps get the update. `npm test` fails if it was forgotten.
+
+## Host
+
+Copy `index.html`, `style.css`, `sw.js`, `manifest.webmanifest`, `js`, `fonts` and `icons` to any static web space. A subfolder is fine.
+Installing and offline use need HTTPS. The server should not cache `sw.js` for long. An update shows from the second start on.
