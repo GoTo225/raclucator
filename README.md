@@ -1,41 +1,61 @@
+<div align="center">
+
+<img src="web/icons/icon.svg" width="112" alt="">
+
 # Raclucator
 
-Native Android app that plans a raclette evening: who is coming, what goes into the pan, and how much to buy.
-German and English, light and dark, Kotlin with Compose and Material 3 Expressive.
-The same app for the browser, installable and usable offline, is in [`web/`](web/README.md)
-and online at <https://goto225.github.io/raclucator/>. The Android app is under [Releases](https://github.com/GoTo225/raclucator/releases).
+**Plan your raclette evening: who is coming, what goes into the pan, and how much to buy.**
 
-One screen: the pan in the middle, the guests in a sheet from the top bar, and a bar at the bottom that always shows how
-much to buy. Pull that bar up for the shopping list. Once something is ticked, the app opens on the list.
+### [Open the app](https://goto225.github.io/raclucator/)
 
-## Screens
+Free, without an account, in German and English. Works on phones, tablets and computers.
 
-| Who's coming? | The pan | Shopping list |
-|---|---|---|
-| <img src="docs/screens/guests.png" width="240" alt="Guests around a table with a raclette grill, and counters for adults, children, vegetarians and very hungry adults"> | <img src="docs/screens/pan.png" width="240" alt="A raclette pan with melted cheese and the picked ingredients, and tiles to pick from"> | <img src="docs/screens/list.png" width="240" alt="Shopping list with the amount of each ingredient"> |
+<img src="web/screens/wide.png" width="860" alt="The raclette pan with melted cheese on the left, and the ingredients to pick from on the right">
 
-| Up to 26 guests | Sauces and more | Settings |
-|---|---|---|
-| <img src="docs/screens/party.png" width="240" alt="A long table with three grills for 24 guests"> | <img src="docs/screens/more.png" width="240" alt="Fried onions, tortilla chips and barbecue sauces in and around the pan"> | <img src="docs/screens/settings.png" width="240" alt="Settings for the language and the grams per adult"> |
+</div>
 
-## Build
+## What it does
 
-Open the folder in Android Studio, or run:
+| Who's coming? | What goes into the pan? | What to buy? |
+|:---:|:---:|:---:|
+| <img src="web/screens/guests.png" width="250" alt="Guests around a table with a raclette grill, and counters for adults, children, vegetarians and very hungry adults"> | <img src="web/screens/pan.png" width="250" alt="A raclette pan with melted cheese and the picked ingredients, and tiles to pick from"> | <img src="web/screens/list.png" width="250" alt="Shopping list with the amount of each ingredient, two of them ticked"> |
+| Adults, children, vegetarians, and those who are really hungry | 54 ingredients, and a pan that melts, steams and fills up as you pick | Amounts for everyone, to tick off in the shop or to share |
+
+| Up to 26 guests, also in the dark | Your own amounts |
+|:---:|:---:|
+| <img src="web/screens/party.png" width="250" alt="A long table with three grills for 24 guests, in the dark theme"> | <img src="web/screens/settings.png" width="250" alt="Settings for the language and the grams per adult"> |
+| The table grows, and so does the number of grills | Change how much an adult, a child or a very hungry adult eats |
+
+**Ask your guests:** the speech bubble puts everything in the pan into a WhatsApp message with numbered choices.
+
+**Private:** your plan stays on your device. The app has no tracking and loads nothing from other servers.
+
+## Install it
+
+The app then starts from your home screen and works without internet.
+
+- **Android, Windows, Mac, Linux** (Chrome or Edge): open [the app](https://goto225.github.io/raclucator/) and tap *Install app*, also found in its settings.
+- **iPhone and iPad:** tap *Share* in Safari, then *Add to Home Screen*.
+
+## Host it yourself
+
+With Docker, on Intel, AMD and ARM machines such as a Raspberry Pi:
 
 ```
-./gradlew testDebugUnitTest assembleDebug
+docker run -d --name raclucator -p 8080:8080 --restart unless-stopped ghcr.io/goto225/raclucator
 ```
 
-The app is then in `app/build/outputs/apk/debug/app-debug.apk`.
-`assembleRelease` makes a small build. It is signed when `keystore.properties` in the project folder names a key
-(`storeFile`, `storePassword`, `keyAlias`), and unsigned otherwise.
+Or download [`compose.yaml`](compose.yaml) and run `docker compose up -d`. The app is then at <http://localhost:8080>.
 
-## Quantities
+Browsers install apps and keep them offline only over HTTPS (or on `localhost`). For other devices, put the container
+behind a reverse proxy with a certificate, such as Caddy or Traefik.
 
-Grams per adult, shared between everything picked of one kind (`model/Food.kt`):
+## The amounts
+
+Grams per adult, shared between everything picked of one kind:
 
 | Kind | g |
-|---|---|
+|---|---:|
 | Cheese | 200 |
 | Potatoes | 250 |
 | Vegetables and fruit | 180 |
@@ -45,19 +65,17 @@ Grams per adult, shared between everything picked of one kind (`model/Food.kt`):
 | Salad | 40 |
 | Fried onions | 20 |
 
-Children count half. Very hungry adults count one and a half. All of these can be changed in the settings.
-One grill is enough for 8 people,
-and up to 26 guests can come.
-The calculation is in `model/RaclettePlan.kt`, with tests.
+Children count half, very hungry adults one and a half. One grill is enough for 8 people.
 
-## Asking the guests
+## Work on it
 
-The speech bubble at the top sends what is in the pan, with the amounts, to WhatsApp as a message with numbered choices. It is not one of
-WhatsApp's own polls: WhatsApp has no documented way for another app to fill one in.
+Plain JavaScript, SVG and CSS, without dependencies or a build step. With Node 22 or newer:
 
-## Illustrations
+```
+cd web
+npm start
+npm test
+```
 
-`design/app-design.dc.html` holds the illustrations, `design/app-icon.svg` the app icon, `design/one-screen-flow.dc.html` the screens. `node tools/svg2drawables.js` turns its drawings into the vector
-drawables. The animated parts, such as the melting cheese, are drawn in `ui/art/PanScene.kt`.
-
-The headline font is Bricolage Grotesque, under the SIL Open Font License (`design/BricolageGrotesque-OFL.txt`).
+More is in [`web/README.md`](web/README.md). The headline font is Bricolage Grotesque, under the
+[SIL Open Font License](web/fonts/OFL.txt).

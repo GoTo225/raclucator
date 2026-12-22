@@ -1,6 +1,6 @@
-# Raclucator for the web
+# Working on Raclucator
 
-The Raclucator app as an installable web app that works offline. Plain JavaScript, SVG and CSS, no dependencies, no build.
+An installable web app that works offline. Plain JavaScript, SVG and CSS, no dependencies, no build.
 It asks no other server for anything. Only the WhatsApp button opens a page outside (wa.me), when it is tapped.
 
 ## Run and test
@@ -15,14 +15,17 @@ tools (Application, Service workers).
 
 ## Change
 
-- `js/plan.js` is the calculation, the same as `RaclettePlan.kt` in the Android app. `js/text.js` has the texts of `strings.xml`.
+- `js/plan.js` is the calculation, `js/text.js` has all texts in both languages.
 - `npm run art` takes the drawings from `../design/one-screen-flow.dc.html` into `js/art.js`.
 - `npm run icons` makes the icons from `../design/app-icon.svg` (needs Chrome or Edge).
+- `screens/` has the pictures for the README and for the browser's install dialog.
 - `npm run stamp` last, after every change: it gives `sw.js` a new version, so installed apps get the update. `npm test` fails if it was forgotten.
 
 ## Host
 
-Pushing a tag such as `v1.0.0` tests the app and puts it on GitHub Pages (`.github/workflows/pages.yml`). To host it elsewhere:
+Pushing a tag such as `v1.0.0` tests the app and puts it on GitHub Pages (`.github/workflows/pages.yml`).
+It also publishes the Docker image `ghcr.io/goto225/raclucator` (`Dockerfile`, `nginx.conf`, `.github/workflows/docker.yml`).
+To try the image here: `docker build -t raclucator . && docker run --rm -p 8080:8080 raclucator`. To host the app elsewhere:
 
-Copy `index.html`, `style.css`, `sw.js`, `manifest.webmanifest`, `js`, `fonts` and `icons` to any static web space. A subfolder is fine.
+Copy `index.html`, `style.css`, `sw.js`, `manifest.webmanifest`, `js`, `fonts`, `icons` and `screens` to any static web space. A subfolder is fine.
 Installing and offline use need HTTPS. The server should not cache `sw.js` for long. An update shows from the second start on.

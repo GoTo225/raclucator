@@ -253,6 +253,17 @@ output { min-width: 38px; text-align: center; font: 800 1.75rem var(--display); 
   .controls, .roomy .controls { width: 100%; max-height: 100%; padding: 8px 0 0; }
   #tiles { flex: 1; min-height: 0; overflow: auto; scroll-padding-bottom: calc(var(--peek, 120px) + 8px); }
 }
+/* offered once, above the bar and under the open list */
+#offer { position: fixed; z-index: 1; left: 50%; bottom: calc(var(--peek, 120px) + 8px); width: min(100% - 32px, 480px); translate: -50% 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 16px; border-radius: 28px; background: var(--high); box-shadow: 0 6px 24px #0004; animation: offer .4s var(--bounce); }
+#offer[hidden] { display: none; }
+#offer img { border-radius: 14px; }
+#offer p { margin: 0; }
+#offer p > * { display: block; }
+#offer .answers { grid-column: 1 / -1; margin: 0; }
+@keyframes offer { from { opacity: 0; transform: translateY(40px); } }
+#install { display: flex; flex-direction: column; gap: 4px; }
+#install[hidden] { display: none; }
+#install small { margin: 0 4px 8px; font-size: .875rem; }
 /* a phone held sideways needs the room for the list */
 @media (max-height: 480px) {
   .progress, #share span { display: none; }

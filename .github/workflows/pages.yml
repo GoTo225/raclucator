@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir site
           cd web
-          cp -r index.html style.css sw.js manifest.webmanifest js fonts icons ../site
+          cp -r index.html style.css sw.js manifest.webmanifest js fonts icons screens ../site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

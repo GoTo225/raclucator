@@ -14,3 +14,11 @@ test('both languages have the same texts, and a name for every food', () => {
   assert.deepEqual(shape(TEXTS.de), shape(TEXTS.en));
   assert.deepEqual(Object.keys(TEXTS.en.food).sort(), Object.keys(FOODS).sort());
 });
+
+test('every picture named in the manifest is there, with the size it says', () => {
+  const { icons, screenshots } = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+  for (const { src, sizes } of [...icons, ...screenshots]) {
+    const png = readFileSync(new URL(`../${src}`, import.meta.url));
+    assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, sizes, src);
+  }
+});

@@ -230,6 +230,7 @@ function openList(open) {
   root.classList.toggle('list-open', open);
   $('basket').inert = !open;
   main.inert = open;
+  $('offer').inert = open;
   $('toggle-list').ariaExpanded = open;
   if (open) listWatcher = watchClose(() => openList(false));
   else { listWatcher?.destroy(); listWatcher = null; }
@@ -330,6 +331,7 @@ guests.addEventListener('close', () => {
   table.stop();
   root.classList.remove('covered');
   storage.set('welcomed', true);
+  renderInstall(TEXTS[lang]);
   if (unwantedMeat(plan).length && !knewAboutMeat) $('meat').showModal();
 });
 guests.addEventListener('click', (e) => { if (e.target === guests) closeGuests(); });
@@ -362,6 +364,47 @@ settings.addEventListener('close', () => root.classList.remove('covered'));
 $('close-settings').addEventListener('click', closeSettings);
 $('reset').addEventListener('click', () => { update({ ...plan, formula: DEFAULT_FORMULA }); $('settings-title').focus(); });
 
+// ---- installing ----
+/** Chrome and Edge hand over their install dialog in this event, when the app can be installed and is not yet. */
+let installEvent = null;
+// iPhones and iPads have no such dialog, only their share menu
+const viaShareMenu = navigator.standalone === false;
+
+function renderInstall(t) {
+  $('install').hidden = !installEvent && !viaShareMenu;
+  say(find('install', 'h3'), t.installTitle);
+  say(find('install', 'small'), installEvent ? t.installNote : t.installHint);
+  say(find('install', 'button'), t.install);
+  find('install', 'button').hidden = !installEvent;
+  // asked once, and not before the guests are settled
+  $('offer').hidden = !installEvent || !!storage.get('install-asked') || !(saved || storage.get('welcomed'));
+  $('offer').ariaLabel = t.installTitle;
+  say(find('offer', 'b'), t.installTitle);
+  say(find('offer', 'small'), t.installNote);
+  say($('no-install'), t.notNow);
+  say($('yes-install'), t.install);
+}
+async function install() {
+  const event = installEvent;
+  storage.set('install-asked', true);
+  // it can be used only once, the browser sends a new one if it may ask again
+  installEvent = null;
+  renderInstall(TEXTS[lang]);
+  await event?.prompt();
+}
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installEvent = e;
+  renderInstall(TEXTS[lang]);
+});
+addEventListener('appinstalled', () => {
+  installEvent = null;
+  renderInstall(TEXTS[lang]);
+});
+$('yes-install').addEventListener('click', install);
+find('install', 'button').addEventListener('click', install);
+$('no-install').addEventListener('click', () => { storage.set('install-asked', true); renderInstall(TEXTS[lang]); });
+
 // ---- sharing ----
 $('ask').addEventListener('click', () => open(`https://wa.me/?text=${encodeURIComponent(pollMessage(plan, lang))}`, '_blank', 'noopener'));
 $('share').addEventListener('click', async () => {
@@ -391,6 +434,7 @@ function toast(text) {
 $('basket').inert = true;
 $('toggle-list').ariaExpanded = false;
 render();
+renderInstall(TEXTS[lang]);
 if (isShopping(plan)) openList(true);
 if (!welcomed) openGuests();
 requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));

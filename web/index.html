@@ -36,6 +36,12 @@
   </div>
 </main>
 
+<section id="offer" hidden>
+  <img src="icons/icon.svg" alt="" width="48" height="48">
+  <p><b></b><small></small></p>
+  <div class="answers"><button id="no-install" class="plain" type="button"></button><button id="yes-install" class="primary" type="button"></button></div>
+</section>
+
 <section id="list">
   <div id="grab">
     <span class="handle" aria-hidden="true"></span>
@@ -77,6 +83,10 @@
   <div class="page">
     <h3 id="language-title"></h3>
     <fieldset id="languages" class="choice" aria-labelledby="language-title"></fieldset>
+    <div id="install" hidden>
+      <h3></h3><small></small>
+      <button class="primary" type="button"></button>
+    </div>
     <h3 id="amounts-title"></h3><small id="amounts-note"></small>
     <div id="amounts" class="counters"></div>
     <h3 id="portions-title"></h3><small id="portions-note"></small>

@@ -1,0 +1,10 @@
+*
+!nginx.conf
+!index.html
+!style.css
+!sw.js
+!manifest.webmanifest
+!js
+!fonts
+!icons
+!screens

@@ -30,6 +30,8 @@ const en = {
     beef: 'Beef', mince: 'Mince', cabanossi: 'Cabanossi', tuna: 'Tuna', salmon: 'Salmon', veggieSausages: 'Veggie sausage',
     miniCorn: 'Mini corn cobs', friedOnions: 'Fried onions', tortillaChips: 'Tortilla chips', smokyBbq: 'Smoky BBQ', honeyBbq: 'Honey BBQ', chilliBbq: 'Chilli BBQ', maultaschen: 'Maultaschen', veggieMaultaschen: 'Veggie Maultaschen', baconBits: 'Diced bacon',
   },
+  installTitle: 'Raclucator as an app', installNote: 'Starts from your home screen and works offline.', install: 'Install app', notNow: 'Not now',
+  installHint: 'Tap Share in your browser, then “Add to Home Screen”.',
   settings: 'Settings', back: 'Back', language: 'Language', amounts: 'Amounts per adult', amountsNote: 'Everything you pick of one kind shares its amount.',
   portion: {
     cheese: ['Cheese'], potatoes: ['Potatoes'], vegetables: ['Vegetables and fruit'], meat: ['Meat and fish', 'Not for vegetarians'], tofu: ['Meat-free alternatives', 'Only for vegetarians'],
@@ -67,6 +69,8 @@ const de = {
     beef: 'Rinderfilet', mince: 'Hackfleisch', cabanossi: 'Cabanossi', tuna: 'Thunfisch', salmon: 'Lachs', veggieSausages: 'Veggie-Wurst',
     miniCorn: 'Mini-Maiskolben', friedOnions: 'Röstzwiebeln', tortillaChips: 'Tortilla-Chips', smokyBbq: 'BBQ rauchig', honeyBbq: 'BBQ Honig', chilliBbq: 'BBQ Chili', maultaschen: 'Maultaschen', veggieMaultaschen: 'Veggie-Maultaschen', baconBits: 'Speckwürfel',
   },
+  installTitle: 'Raclucator als App', installNote: 'Startet vom Startbildschirm und geht auch ohne Internet.', install: 'App installieren', notNow: 'Nicht jetzt',
+  installHint: 'Tippe im Browser auf „Teilen“ und dann auf „Zum Home-Bildschirm“.',
   settings: 'Einstellungen', back: 'Zurück', language: 'Sprache', amounts: 'Mengen pro Erwachsenem', amountsNote: 'Alles Ausgewählte einer Art teilt sich die Menge.',
   portion: {
     cheese: ['Käse'], potatoes: ['Kartoffeln'], vegetables: ['Gemüse und Obst'], meat: ['Fleisch und Fisch', 'Nicht für Vegetarier'], tofu: ['Vegetarische Alternativen', 'Nur für Vegetarier'],
