@@ -131,6 +131,24 @@ describe('Raclucator', { concurrency: 4 }, () => {
     await page.shot('not-needed');
   });
 
+  check('the grill holds only the pans that nobody has yet', { plan: evening() }, async (page) => {
+    const inTheGrill = () => $$('.slot.on').length;
+    await page.js(() => {
+      window.most = 0;
+      (function look() { window.most = Math.max(window.most, $$('.slot.on').length); requestAnimationFrame(look); })();
+    });
+    await page.tap('#open-guests');
+    await page.until('six served guests', () => $$('.seat.melted').length === 6);
+    assert.equal(await page.js(() => window.most), 3, 'full before the guests are served');
+    assert.equal(await page.js(inTheGrill), 0, 'empty when everybody has a pan');
+    await page.js(() => { window.most = 0; });
+    await page.tap('.counter:nth-child(1) .more');
+    await page.until('a seventh guest', () => $$('.seat.melted').length === 7);
+    assert.equal(await page.js(() => window.most), 1, 'one for the new guest');
+    assert.equal(await page.js(inTheGrill), 0);
+    await page.shot('grill');
+  });
+
   check('26 guests are the most, with four grills', { plan: evening({ adults: 20, children: 6, vegetarians: 5, hungry: 4 }) }, async (page) => {
     await page.tap('#open-guests');
     await page.until('26 served guests', () => $$('.seat.melted').length === 26);

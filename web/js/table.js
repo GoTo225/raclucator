@@ -47,11 +47,18 @@ export function tableScene(box) {
   fit(box, WIDTH);
   const art = box.firstElementChild, hit = box.lastElementChild;
   const grills = Array.from({ length: grillsFor(MAX_PEOPLE) }, () => art.appendChild(make(GRILL_BOX)));
+  const slots = grills.map((el) => [...el.querySelectorAll('.slot')]);
   const seats = Array.from({ length: MAX_PEOPLE }, () => {
     const el = art.appendChild(make(SEAT));
     return { el, carry: el.querySelector('.carry'), turn: 0, taken: false, x: 0, y: 0, scale: 1 };
   });
   let people = 0, row = [], open = false, shaker = 0, timer;
+
+  /** The grills hold a pan for everybody who still waits for theirs, as far as there is room. */
+  function fillSlots() {
+    const waiting = seats.filter((seat) => seat.taken && !seat.el.classList.contains('served')).length;
+    slots.forEach((places, grill) => places.forEach((el, i) => el.classList.toggle('on', grill < row.length && i * row.length + grill < waiting)));
+  }
 
   /** The way from the nearest grill to the plate, or back, in the seat's own units. */
   function carry(seat, back) {
@@ -65,6 +72,7 @@ export function tableScene(box) {
 
   async function bringPan(seat, turn) {
     seat.el.classList.add('served');
+    fillSlots();
     await carry(seat);
     if (seat.turn === turn) seat.el.classList.add('melted');
   }
@@ -119,6 +127,7 @@ export function tableScene(box) {
       if (taken) arrive(seat, delay(i));
       else leave(seat);
     });
+    fillSlots();
   }
 
   return {
@@ -161,6 +170,7 @@ export function tableScene(box) {
       open = false;
       clearInterval(timer);
       seats.forEach((seat) => { leave(seat); seat.taken = false; });
+      fillSlots();
     },
   };
 }

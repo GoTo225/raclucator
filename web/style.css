@@ -129,6 +129,9 @@ main { flex: 1; min-height: 0; overflow: auto; isolation: isolate; }
 .is-long .top.round { opacity: 0; transform: scale(1.03, .92); }
 .grill { z-index: 2; left: 0; top: 0; width: 170px; height: 122px; transform-origin: 85px 61px; transition: transform .55s var(--settle), opacity .3s; }
 .grill.off { opacity: 0; visibility: hidden; }
+/* pans that still wait for their guest */
+.slot { opacity: 0; transform: translateY(6px); transition: opacity .15s, transform .25s var(--settle); }
+.slot.on { opacity: 1; transform: none; }
 .glow { left: -27px; top: 44px; width: 224px; height: 96px; background: radial-gradient(closest-side, #FF8A3C, #FF8A3C00); animation: glow 1.3s ease-in-out infinite alternate; }
 .art :is(.food > div, .meat, .instead) { inset: 0; }
 .sizzle { animation: sizzle .45s ease-in-out infinite alternate; }
