@@ -2,7 +2,8 @@
 
 Native Android app that plans a raclette evening: who is coming, what goes into the pan, and how much to buy.
 German and English, light and dark, Kotlin with Compose and Material 3 Expressive.
-The same app for the browser, installable and usable offline, is in [`web/`](web/README.md).
+The same app for the browser, installable and usable offline, is in [`web/`](web/README.md)
+and online at <https://goto225.github.io/raclucator/>. The Android app is under [Releases](https://github.com/GoTo225/raclucator/releases).
 
 One screen: the pan in the middle, the guests in a sheet from the top bar, and a bar at the bottom that always shows how
 much to buy. Pull that bar up for the shopping list. Once something is ticked, the app opens on the list.
@@ -26,7 +27,8 @@ Open the folder in Android Studio, or run:
 ```
 
 The app is then in `app/build/outputs/apk/debug/app-debug.apk`.
-`assembleRelease` makes a small build, which you still have to sign.
+`assembleRelease` makes a small build. It is signed when `keystore.properties` in the project folder names a key
+(`storeFile`, `storePassword`, `keyAlias`), and unsigned otherwise.
 
 ## Quantities
 
@@ -38,7 +40,7 @@ Grams per adult, shared between everything picked of one kind (`model/Food.kt`):
 | Potatoes | 250 |
 | Vegetables and fruit | 180 |
 | Meat and fish (not for vegetarians) | 120 |
-| Tofu and veggie sausage (only for vegetarians) | 100 |
+| Meat-free alternatives, such as tofu (only for vegetarians) | 100 |
 | Pickles and olives, bread and chips, eggs, sauces and dips | 60 each |
 | Salad | 40 |
 | Fried onions | 20 |

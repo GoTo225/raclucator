@@ -22,5 +22,7 @@ tools (Application, Service workers).
 
 ## Host
 
+Pushing a tag such as `v1.0.0` tests the app and puts it on GitHub Pages (`.github/workflows/pages.yml`). To host it elsewhere:
+
 Copy `index.html`, `style.css`, `sw.js`, `manifest.webmanifest`, `js`, `fonts` and `icons` to any static web space. A subfolder is fine.
 Installing and offline use need HTTPS. The server should not cache `sw.js` for long. An update shows from the second start on.

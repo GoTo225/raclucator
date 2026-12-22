@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
@@ -95,7 +95,7 @@ internal fun Counter(
                     slideInVertically(motion.fastSpatialSpec()) { it * up } togetherWith slideOutVertically(motion.fastSpatialSpec()) { -it * up }
                 },
                 label = "count",
-            ) { Text(text(it), Modifier.width(width), textAlign = TextAlign.Center, maxLines = 1, style = if (step == 1) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleLarge) }
+            ) { Text(text(it), Modifier.widthIn(min = width), textAlign = TextAlign.Center, maxLines = 1, style = if (step == 1) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleLarge) }
             FilledIconButton(
                 onClick = { onChange((value + step).coerceAtMost(range.last)) },
                 shapes = IconButtonDefaults.shapes(),

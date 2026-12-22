@@ -1,8 +1,9 @@
 // Keeps the whole app on the device, so it starts at once and works offline.
 // VERSION and FILES are written by `npm run stamp`. Run it after every change, or people keep the old version.
-const VERSION = '3d9ab2beccbb';
+const VERSION = '677bb9bce035';
 const FILES = ["./","style.css","manifest.webmanifest","js/app.js","js/art.js","js/message.js","js/motion.js","js/pan.js","js/plan.js","js/table.js","js/text.js","fonts/bricolage_700.ttf","fonts/bricolage_800.ttf","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg"];
-const PREFIX = 'raclucator-';
+// caches belong to the whole address, so a second copy in another folder needs names of its own
+const PREFIX = `raclucator ${self.registration.scope} `;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

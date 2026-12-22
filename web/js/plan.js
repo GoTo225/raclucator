@@ -64,6 +64,7 @@ export const FOODS = {
   salmon: food('meat', 'meat', 'salmon'),
   veggieSausages: food('meat', 'tofu', 'veggiesausage'),
   maultaschen: food('meat', 'meat', 'maultaschen'),
+  veggieMaultaschen: food('meat', 'tofu', 'veggiemaultaschen'),
   baconBits: food('meat', 'meat', 'baconbits'),
 };
 export const ORDER = Object.keys(FOODS);
@@ -119,6 +120,12 @@ export const shoppingList = (plan) =>
 export const cheeseGrams = (plan) => plan.picks.filter(isCheese).reduce((sum, id) => sum + gramsOf(plan, id), 0);
 
 /** Something is in the basket and something is still missing: the app then opens on the list. */
+/** Picked, but nobody who is coming eats it. */
+export const notNeeded = (plan) => inShopOrder(plan.picks).filter((id) => gramsOf(plan, id) === 0);
+
+/** What is in the basket is no longer enough when more of it is needed than before. */
+export const withoutTooLittle = (plan, before) => ({ ...plan, done: plan.done.filter((id) => gramsOf(plan, id) <= gramsOf(before, id)) });
+
 export function isShopping(plan) {
   const list = shoppingList(plan);
   return list.some((i) => i.done) && list.some((i) => !i.done);

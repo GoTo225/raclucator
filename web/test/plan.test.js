@@ -4,7 +4,7 @@ import test from 'node:test';
 import { pollMessage } from '../js/message.js';
 import {
   DEFAULT_PLAN as plan, MAX_PEOPLE, ORDER, FOODS, cheeseGrams, gramsOf, grillsFor, isShopping, isUsual, peopleOf, planFrom, poll, shoppingList, toggle, toggleDone,
-  unwantedMeat, withFormula, withGuests, without,
+  unwantedMeat, withFormula, withGuests, without, notNeeded, withoutTooLittle,
 } from '../js/plan.js';
 
 const item = (p, id) => shoppingList(p).find((i) => i.id === id);
@@ -126,4 +126,16 @@ test('the formula can be changed and put back', () => {
 
 test('eggs are counted', () => {
   assert.deepEqual(item(toggle(plan, 'eggs'), 'eggs').hint, { kind: 'eggs', count: 5 });
+});
+
+test('a tick goes when more is needed, and stays when less is', () => {
+  const bought = toggleDone(plan, 'raclette');
+  assert.deepEqual(withoutTooLittle(withGuests(bought, { adults: 20 }), bought).done, []);
+  assert.deepEqual(withoutTooLittle(withGuests(bought, { adults: 2 }), bought).done, ['raclette']);
+  assert.deepEqual(withoutTooLittle(bought, plan).done, ['raclette']);
+});
+
+test('picked food that nobody eats is named', () => {
+  assert.deepEqual(notNeeded(plan), []);
+  assert.deepEqual(notNeeded(toggle(withGuests(plan, { vegetarians: 0 }), 'smokedTofu')), ['smokedTofu']);
 });

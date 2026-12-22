@@ -26,7 +26,7 @@ class PlannerViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun update(change: (RaclettePlan) -> RaclettePlan) {
-        val plan = change(_plan.value)
+        val plan = change(_plan.value).withoutTooLittle(_plan.value)
         _plan.value = plan
         prefs.edit {
             putInt("adults", plan.adults)

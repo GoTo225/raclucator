@@ -45,6 +45,9 @@ data class RaclettePlan(
     /** What is in the pan by group, numbered from 0, for the guests to choose from. */
     val poll: Map<FoodTab, List<IndexedValue<Food>>> get() = picks.sorted().withIndex().groupBy { it.value.tab }
 
+    /** Picked, but nobody who is coming eats it. */
+    val notNeeded get() = picks.sorted().filter { gramsOf(it) == 0 }
+
     /** Something is in the basket and something is still missing: the app then opens on the list. */
     val isShopping get() = shoppingList.let { list -> list.any { it.done } && list.any { !it.done } }
 
@@ -68,6 +71,9 @@ data class RaclettePlan(
 
     fun toggleDone(food: Food) = copy(done = if (food in done) done - food else done + food)
 
+    /** What is in the basket is no longer enough when more of it is needed than [before]. */
+    fun withoutTooLittle(before: RaclettePlan) = copy(done = done.filter { gramsOf(it) <= before.gramsOf(it) }.toSet())
+
     private fun eatersOf(food: Food) = when (food.portion) {
         Portion.Meat -> people - vegetarians
         Portion.Tofu -> vegetarians
@@ -85,7 +91,6 @@ data class RaclettePlan(
         const val MAX_PEOPLE = 26
         const val PEOPLE_PER_GRILL = 8
         fun grillsFor(people: Int) = (people + PEOPLE_PER_GRILL - 1) / PEOPLE_PER_GRILL
-
 
         /** Keeps 200.00000001 from being rounded up to 210. */
         private const val ROUNDING_SLACK = 1e-6

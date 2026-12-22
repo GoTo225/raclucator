@@ -4,7 +4,7 @@ import { STRETCHY, isCalm, make, picture, play } from './motion.js';
 import { panScene } from './pan.js';
 import {
   DEFAULT_FORMULA, FOODS, GRAMS, MAX_PEOPLE, ORDER, RANGE, STEP, TABS, cheeseGrams, gramsPerAdult, grillsFor, isShopping, isUsual, peopleOf, planFrom, shoppingList,
-  toggle, toggleDone, unwantedMeat, withFormula, withGuests, without,
+  toggle, toggleDone, notNeeded, unwantedMeat, withFormula, withGuests, without, withoutTooLittle,
 } from './plan.js';
 import { tableScene } from './table.js';
 import { LANGUAGES, TEXTS, weight } from './text.js';
@@ -27,7 +27,7 @@ if (!Object.hasOwn(TEXTS, lang)) lang = 'en';
 let tab = 'cheese';
 
 function update(next) {
-  plan = next;
+  plan = withoutTooLittle(next, plan);
   storage.set('plan', plan);
   render();
 }
@@ -91,7 +91,7 @@ function choices(parent, ids, current, change) {
     el.addEventListener('change', () => change(id));
   });
 }
-choices('tabs', TABS, tab, (id) => { tab = id; renderTiles(); $('tiles').scrollTop = 0; });
+choices('tabs', TABS, tab, (id) => { tab = id; renderTiles(); toTop(); });
 choices('languages', Object.keys(LANGUAGES), lang, (id) => { lang = id; storage.set('language', lang); render(); });
 
 const tiles = Object.fromEntries(ORDER.map((id) => {
@@ -105,6 +105,8 @@ const rows = Object.fromEntries(ORDER.map((id) => {
   return [id, el];
 }));
 const emptyList = make('<p class="empty-list"></p>');
+const spare = document.createElement('p');
+spare.className = 'spare';
 
 // ---- drawing ----
 const say = (el, text) => { if (el.textContent !== text) el.textContent = text; };
@@ -167,7 +169,9 @@ function renderList(t) {
   $('list').style.setProperty('--progress', items.length ? done / items.length : 0);
   say(find('list', 'h2'), t.listTitle);
   say(emptyList, t.listEmpty);
-  swap($('items'), items.length ? items.map((i) => rows[i.id]) : [emptyList]);
+  const extra = notNeeded(plan);
+  say(spare, t.notNeeded(extra.map((id) => t.food[id]).join(', ')));
+  swap($('items'), plan.picks.length ? [...items.map((i) => rows[i.id]), ...(extra.length ? [spare] : [])] : [emptyList]);
   items.forEach((item) => {
     const el = rows[item.id];
     el.ariaChecked = item.done;
@@ -177,6 +181,7 @@ function renderList(t) {
   });
   $('share').hidden = !items.length;
   say(find('share', 'span'), t.shareList);
+  $('share').ariaLabel = t.shareList;
   $('toggle-list').ariaLabel = listOpen ? t.hideList : t.showList;
 }
 
@@ -236,7 +241,23 @@ addEventListener('keydown', (e) => {
 });
 new ResizeObserver(() => root.style.setProperty('--peek', `${grab.offsetHeight}px`)).observe(grab);
 // where there is room for it, the pan stays in sight while the food scrolls
-const roomy = new ResizeObserver(() => main.classList.toggle('roomy', main.clientHeight - $('pan').offsetHeight - grab.offsetHeight >= 220));
+const roomy = new ResizeObserver(() => {
+  main.classList.toggle('roomy', main.clientHeight - $('pan').offsetHeight - grab.offsetHeight >= 220);
+  main.style.setProperty('--pan', `${$('pan').offsetHeight}px`);
+  shrinkPan();
+});
+/** The part of the scrolling that makes the pan smaller, see .roomy in style.css. */
+const shrinkRange = () => 0.45 * $('pan').offsetHeight;
+/** For browsers without scroll animations, and for reduced motion. */
+function shrinkPan() {
+  main.style.setProperty('--shrink', 1 - 0.45 * Math.min(1, Math.max(0, main.scrollTop) / shrinkRange()));
+}
+main.addEventListener('scroll', shrinkPan, { passive: true });
+/** Back to the first food, without changing the size of the pan. */
+function toTop() {
+  $('tiles').scrollTop = 0;
+  if (main.classList.contains('roomy')) main.scrollTop = Math.min(main.scrollTop, shrinkRange());
+}
 [main, $('pan'), grab].forEach((el) => roomy.observe(el));
 new ResizeObserver(() => root.style.setProperty('--top', `${$('top').offsetHeight}px`)).observe($('top'));
 
@@ -261,7 +282,8 @@ function drag(handle, { start, move, done, tap }) {
     if (from === null) return;
     const distance = e.clientY - from;
     from = null;
-    if (moved) { ended = e.timeStamp; done(distance, speed); }
+    // held still before letting go: not a flick
+    if (moved) { ended = e.timeStamp; done(distance, e.timeStamp - last.timeStamp > 100 ? 0 : speed); }
   };
   handle.addEventListener('pointerup', end);
   handle.addEventListener('pointercancel', end);
@@ -346,9 +368,16 @@ $('share').addEventListener('click', async () => {
   const text = listMessage(plan, lang);
   try {
     if (navigator.share) return await navigator.share({ text });
+  } catch (error) {
+    // the person changed their mind
+    if (error.name === 'AbortError') return;
+  }
+  try {
     await navigator.clipboard.writeText(text);
     toast(TEXTS[lang].copied);
-  } catch { /* the person changed their mind */ }
+  } catch {
+    toast(TEXTS[lang].shareFailed);
+  }
 });
 let toastTimer;
 function toast(text) {

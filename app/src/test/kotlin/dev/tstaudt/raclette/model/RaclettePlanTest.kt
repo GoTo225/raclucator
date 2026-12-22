@@ -118,4 +118,19 @@ class RaclettePlanTest {
     fun `eggs are counted`() {
         assertEquals(Hint.Eggs(5), plan.toggle(Food.Eggs).item(Food.Eggs).hint)
     }
+
+    @Test
+    fun `a tick goes when more is needed, and stays when less is`() {
+        val bought = plan.toggleDone(Food.Raclette)
+        assertEquals(emptySet<Food>(), bought.withGuests(adults = 20).withoutTooLittle(bought).done)
+        assertEquals(setOf(Food.Raclette), bought.withGuests(adults = 2).withoutTooLittle(bought).done)
+        assertEquals(setOf(Food.Raclette), bought.withoutTooLittle(plan).done)
+    }
+
+    @Test
+    fun `picked food that nobody eats is named`() {
+        assertEquals(emptyList<Food>(), plan.notNeeded)
+        assertEquals(listOf(Food.SmokedTofu), plan.withGuests(vegetarians = 0).toggle(Food.SmokedTofu).notNeeded)
+        assertEquals(listOf(Food.Bacon, Food.Salami), plan.withGuests(vegetarians = 6).notNeeded)
+    }
 }

@@ -84,6 +84,7 @@ enum class Food(val tab: FoodTab, val portion: Portion, @StringRes val label: In
     Salmon(FoodTab.Meat, Portion.Meat, R.string.food_salmon, R.drawable.food_salmon),
     VeggieSausages(FoodTab.Meat, Portion.Tofu, R.string.food_veggie_sausages, R.drawable.food_veggiesausage),
     Maultaschen(FoodTab.Meat, Portion.Meat, R.string.food_maultaschen, R.drawable.food_maultaschen),
+    VeggieMaultaschen(FoodTab.Meat, Portion.Tofu, R.string.food_veggie_maultaschen, R.drawable.food_veggiemaultaschen),
     BaconBits(FoodTab.Meat, Portion.Meat, R.string.food_bacon_bits, R.drawable.food_baconbits),
     ;
 

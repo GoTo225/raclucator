@@ -76,12 +76,15 @@ fun ShoppingSheet(
     bottomInset: Dp,
 ) {
     val items = plan.shoppingList
+    val notNeeded = plan.notNeeded
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth().height(height)) {
         Summary(plan, items, open, onToggleOpen, Modifier.height(summaryHeight))
         // hidden while only the summary peeks out, or it would show behind the gesture bar
         val shown by animateFloatAsState(if (open) 1f else 0f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "progress shown")
-        Progress(plan, items, Modifier.graphicsLayer { alpha = shown })
+        // a phone held sideways needs the room for the list
+        val roomy = height - summaryHeight >= 340.dp
+        if (roomy) Progress(plan, items, Modifier.graphicsLayer { alpha = shown })
         Surface(
             Modifier.fillMaxWidth().weight(1f),
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
@@ -93,7 +96,7 @@ fun ShoppingSheet(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 92.dp + bottomInset),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    if (items.isEmpty()) {
+                    if (plan.picks.isEmpty()) {
                         item(key = "empty") {
                             Text(
                                 stringResource(R.string.list_empty),
@@ -106,6 +109,16 @@ fun ShoppingSheet(
                     items(items, key = { it.food }) { item ->
                         ItemRow(item, Modifier.animateItem()) { update { it.toggleDone(item.food) } }
                     }
+                    if (notNeeded.isNotEmpty()) {
+                        item(key = "not needed") {
+                            Text(
+                                stringResource(R.string.not_needed, notNeeded.map { stringResource(it.label) }.joinToString()),
+                                Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                    }
                 }
                 if (items.isNotEmpty()) {
                     ExtendedFloatingActionButton(
@@ -113,6 +126,7 @@ fun ShoppingSheet(
                         // the button hides its text from screen readers, so the icon carries the name
                         icon = { Icon(painterResource(R.drawable.ic_share), contentDescription = stringResource(R.string.share_list)) },
                         text = { Text(stringResource(R.string.share_list)) },
+                        expanded = roomy,
                         modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 16.dp + bottomInset),
                         containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = MaterialTheme.colorScheme.onPrimary,

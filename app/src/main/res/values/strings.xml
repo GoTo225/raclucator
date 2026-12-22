@@ -29,11 +29,11 @@
     <string name="kilograms">%1$s kg</string>
     <string name="summary">%1$s around %2$s</string>
     <string name="food_raclette">Raclette</string>
-    <string name="food_smoked">Smoked</string>
+    <string name="food_smoked">Smoked cheese</string>
     <string name="food_mozzarella">Mozzarella</string>
-    <string name="food_goat">Goat</string>
-    <string name="food_blue">Blue</string>
-    <string name="food_vegan">Vegan</string>
+    <string name="food_goat">Goat’s cheese</string>
+    <string name="food_blue">Blue cheese</string>
+    <string name="food_vegan">Vegan cheese</string>
     <string name="food_potatoes">Potatoes</string>
     <string name="food_gherkins">Gherkins</string>
     <string name="food_pearl_onions">Pearl onions</string>
@@ -65,7 +65,7 @@
     <string name="meat_keep">Keep</string>
     <string name="food_gouda">Gouda</string>
     <string name="food_camembert">Camembert</string>
-    <string name="food_mountain">Alpine</string>
+    <string name="food_mountain">Alpine cheese</string>
     <string name="food_eggs">Eggs</string>
     <string name="food_pears">Pears</string>
     <string name="food_salad">Salad</string>
@@ -88,7 +88,7 @@
     <string name="portion_potatoes">Potatoes</string>
     <string name="portion_vegetables">Vegetables and fruit</string>
     <string name="portion_meat">Meat and fish</string>
-    <string name="portion_tofu">Tofu and veggie sausage</string>
+    <string name="portion_tofu">Meat-free alternatives</string>
     <string name="portion_pickles">Pickles and olives</string>
     <string name="portion_bread">Bread and chips</string>
     <string name="portion_eggs">Eggs</string>
@@ -119,8 +119,10 @@
     <string name="food_honey_bbq">Honey BBQ</string>
     <string name="food_chilli_bbq">Chilli BBQ</string>
     <string name="food_maultaschen">Maultaschen</string>
+    <string name="food_veggie_maultaschen">Veggie Maultaschen</string>
     <string name="food_bacon_bits">Diced bacon</string>
     <string name="portion_topping">Fried onions</string>
+    <string name="not_needed">Not needed for these guests: %1$s</string>
     <string name="done">Done</string>
     <string name="fill_pan">Fill the pan</string>
     <string name="amount_of_cheese">%1$s cheese</string>

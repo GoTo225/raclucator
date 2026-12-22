@@ -51,7 +51,8 @@ svg { display: block; }
 [data-kind=veggie] { --rim: #2F7D5B; }
 
 /* pan and ingredients */
-main { flex: 1; min-height: 0; overflow: auto; }
+/* isolated, so the pan stays under the open list */
+main { flex: 1; min-height: 0; overflow: auto; isolation: isolate; }
 #pan { flex: none; width: min(100%, 480px); margin: 0 auto; }
 .controls { display: flex; flex-direction: column; gap: 8px; max-width: 640px; margin: 0 auto; padding: 12px 16px 0; }
 .choice { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
@@ -62,12 +63,20 @@ main { flex: 1; min-height: 0; overflow: auto; }
 .choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .choice span { max-width: 100%; padding: 0 4px; overflow-wrap: anywhere; text-align: center; }
 #tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 8px; padding-bottom: calc(var(--peek, 120px) + 16px); }
-.roomy { display: flex; flex-direction: column; overflow: hidden; }
-.roomy .controls { flex: 1; min-height: 0; width: 100%; }
-.roomy #tiles { flex: 1; min-height: 0; overflow: auto; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+/* the pan and the tabs stay in sight while the food scrolls, and the pan shrinks to make room for it */
+@media (max-width: 599.98px) {
+  .roomy { --small: calc(.55 * var(--pan)); scroll-padding: calc(var(--small) + 72px) 0 calc(var(--peek) + 8px); }
+  .roomy #pan { position: sticky; z-index: 2; top: calc(var(--small) - var(--pan)); transform-origin: 50% 100%; transform: scale(var(--shrink, 1)); }
+  .roomy #tabs { position: sticky; z-index: 1; top: calc(var(--small) + 8px); background: var(--bg); }
+  .roomy #tabs::before { content: ''; position: absolute; z-index: -1; inset: auto 0 100%; height: calc(var(--small) + 8px); background: var(--bg); }
+  @supports (animation-timeline: scroll()) {
+    .roomy #pan { animation: shrink linear both; animation-timeline: scroll(nearest); animation-range: 0 calc(var(--pan) - var(--small)); }
+  }
+}
+@keyframes shrink { from { transform: scale(1); } to { transform: scale(.55); } }
 .tile { min-height: 92px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 18px; background: var(--box); font-size: .8125rem; font-weight: 600; line-height: 1.15; transition: border-radius .35s var(--bounce); }
 .tile svg { width: 52px; height: 52px; }
-.tile span { max-width: 100%; overflow-wrap: anywhere; }
+.tile span { max-width: 100%; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .tile[aria-pressed=true] { background: var(--yellow); color: var(--onyellow); border-radius: 38px; }
 
 /* scenes: drawn in the units of the design, and scaled to fit */
@@ -172,6 +181,7 @@ main { flex: 1; min-height: 0; overflow: auto; }
 .wave { transform: translateX(calc((1 - var(--progress)) * 100%)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' width='40' height='12'%3E%3Cpath d='M-20 6Q-10 -1 0 6T20 6T40 6T60 6' fill='none' stroke='%238E1B4D' stroke-width='4'/%3E%3C/svg%3E") repeat-x; }
 .paper { position: relative; flex: 1; min-height: 0; border-radius: 28px 28px 0 0; background: var(--bg); color: var(--ink); }
 #items { height: 100%; overflow: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 4px; padding: 16px 16px calc(92px + var(--safe)); border-radius: inherit; }
+.spare { margin: 0; padding: 12px; font-size: .875rem; color: var(--soft); }
 .item { flex: none; display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 4px 14px 4px 10px; border-radius: 16px; background: var(--box); text-align: left; }
 .item[aria-checked=true] > * { opacity: .8; }
 .item[aria-checked=true] .name b { text-decoration: line-through; }
@@ -239,9 +249,14 @@ output { min-width: 38px; text-align: center; font: 800 1.75rem var(--display); 
 
 @media (min-width: 600px) {
   main, .roomy { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 24px; padding: 0 24px; overflow: hidden; }
-  #pan { width: min(100%, 640px, 85dvh); margin-bottom: var(--peek, 120px); }
+  #pan { width: min(100%, 640px, calc((100dvh - var(--top, 72px) - var(--peek, 120px)) * 390 / 330)); margin-bottom: var(--peek, 120px); }
   .controls, .roomy .controls { width: 100%; max-height: 100%; padding: 8px 0 0; }
-  #tiles { flex: 1; min-height: 0; overflow: auto; }
+  #tiles { flex: 1; min-height: 0; overflow: auto; scroll-padding-bottom: calc(var(--peek, 120px) + 8px); }
+}
+/* a phone held sideways needs the room for the list */
+@media (max-height: 480px) {
+  .progress, #share span { display: none; }
+  #share { padding: 8px 16px; }
 }
 @media (hover: hover) {
   .tile:hover, .item:hover, .tool:hover:enabled, .guests:hover, .choice label:hover { filter: brightness(.97); }

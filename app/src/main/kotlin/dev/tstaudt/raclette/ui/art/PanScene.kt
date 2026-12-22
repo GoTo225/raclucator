@@ -34,6 +34,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -281,6 +282,8 @@ private fun Steam(shown: State<Float>, covered: Boolean) {
     if (!visible) return
     val rise = remember { Animatable(8f) }
     LaunchedEffect(covered) {
+        // without animations every turn would end at once, and the steam would flicker
+        if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return@LaunchedEffect
         while (!covered) {
             rise.animateTo(-6f, tween(2400, easing = EaseInOut))
             rise.animateTo(8f, tween(2400, easing = EaseInOut))

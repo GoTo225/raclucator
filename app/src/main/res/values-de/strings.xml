@@ -32,8 +32,8 @@
     <string name="food_smoked">Räucherkäse</string>
     <string name="food_mozzarella">Mozzarella</string>
     <string name="food_goat">Ziegenkäse</string>
-    <string name="food_blue">Blauschimmel</string>
-    <string name="food_vegan">Vegan</string>
+    <string name="food_blue">Blauschimmelkäse</string>
+    <string name="food_vegan">Veganer Käse</string>
     <string name="food_potatoes">Kartoffeln</string>
     <string name="food_gherkins">Gewürzgurken</string>
     <string name="food_pearl_onions">Silberzwiebeln</string>
@@ -88,7 +88,7 @@
     <string name="portion_potatoes">Kartoffeln</string>
     <string name="portion_vegetables">Gemüse und Obst</string>
     <string name="portion_meat">Fleisch und Fisch</string>
-    <string name="portion_tofu">Tofu und Veggie-Wurst</string>
+    <string name="portion_tofu">Vegetarische Alternativen</string>
     <string name="portion_pickles">Eingelegtes und Oliven</string>
     <string name="portion_bread">Brot und Chips</string>
     <string name="portion_eggs">Eier</string>
@@ -117,8 +117,10 @@
     <string name="food_honey_bbq">BBQ Honig</string>
     <string name="food_chilli_bbq">BBQ Chili</string>
     <string name="food_maultaschen">Maultaschen</string>
+    <string name="food_veggie_maultaschen">Veggie-Maultaschen</string>
     <string name="food_bacon_bits">Speckwürfel</string>
     <string name="portion_topping">Röstzwiebeln</string>
+    <string name="not_needed">Für diese Gäste nicht nötig: %1$s</string>
     <string name="done">Fertig</string>
     <string name="fill_pan">Pfännchen füllen</string>
     <string name="amount_of_cheese">%1$s Käse</string>
