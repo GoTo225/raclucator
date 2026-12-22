@@ -15,16 +15,14 @@ env:
   IMAGE: ghcr.io/goto225/raclucator
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   image:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: npm test
-        working-directory: web
-
       - name: Start it the way compose.yaml does
         run: |
           docker build -t "$IMAGE:latest" web

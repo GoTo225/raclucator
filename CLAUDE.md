@@ -6,9 +6,10 @@ Before running, changing or hosting it, read [`web/README.md`](web/README.md).
 ## Every change
 
 1. Edit in `web/`, or in `design/` for drawings: `js/art.js`, `icons/*` and the first lines of `sw.js` are generated.
-2. `npm run stamp`, then `npm test`, both in `web/`. Done when all tests pass.
-3. If it shows on screen, look at it in a browser: `npm test` never opens one. Check a phone upright and sideways, a wide
-   window, the dark theme, and German, whose words are longer. Retake the pictures in `web/screens/` that it changes, at the same size.
+2. In `web/`: `npm run stamp`, `npm test`, then `npm run check`. Done when all pass.
+3. If it shows on screen, look at the pictures that `npm run check` leaves in `web/browser/shots/`: it notices broken behaviour,
+   not ugly pictures. German words are longer. New behaviour gets a check in `web/browser/checks.js`.
+4. If it changes the pictures in `web/screens/`, run `npm run screens` and commit those that differ.
 
 ## Changes that touch several places
 
@@ -33,5 +34,5 @@ Before running, changing or hosting it, read [`web/README.md`](web/README.md).
 
 - Commit as `GoTo225 <10572430+GoTo225@users.noreply.github.com>`. Messages say only what changed, without AI attribution or co-author lines.
 - The repository is public: keep private names, addresses, local paths and keys out of files and messages.
-- Pushing to `main` only tests the Docker image. A tag such as `v1.2.0` releases: it updates the live app and publishes the image.
+- Pushing to `main` only tests the app and the Docker image. A tag such as `v1.2.0` releases: it updates the live app and publishes the image.
   The GitHub release with its notes is made by hand (`gh release create`).

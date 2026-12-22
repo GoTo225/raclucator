@@ -1,15 +1,10 @@
 // Makes the icons from ../design/app-icon.svg. Needs Chrome or Edge (or set CHROME).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-
-const chrome = [
-  process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium',
-].find((path) => path && existsSync(path));
-if (!chrome) throw new Error('Chrome not found. Set CHROME to its path.');
+import { chrome } from './chrome.js';
 
 const source = readFileSync(new URL('../../design/app-icon.svg', import.meta.url), 'utf8');
 const out = (name) => fileURLToPath(new URL(`../icons/${name}`, import.meta.url));

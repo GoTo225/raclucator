@@ -5,6 +5,8 @@
   "scripts": {
     "start": "node tools/serve.js",
     "test": "node --test",
+    "check": "node --test browser/checks.js",
+    "screens": "node browser/screens.js",
     "art": "node tools/art.js",
     "icons": "node tools/icons.js",
     "stamp": "node tools/stamp.js"
