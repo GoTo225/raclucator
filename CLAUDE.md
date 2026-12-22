@@ -9,7 +9,7 @@ Before running, changing or hosting it, read [`web/README.md`](web/README.md).
 2. In `web/`: `npm run stamp`, `npm test`, then `npm run check`. Done when all pass.
 3. If it shows on screen, look at the pictures that `npm run check` leaves in `web/browser/shots/`: it notices broken behaviour,
    not ugly pictures. German words are longer. New behaviour gets a check in `web/browser/checks.js`.
-4. If it changes the pictures in `web/screens/`, run `npm run screens` and commit those that differ.
+4. If it changes the pictures in `web/screens/`, run `npm run screens` and commit only the ones that look different: every run changes a few pixels in all of them.
 
 ## Changes that touch several places
 
