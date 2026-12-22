@@ -30,8 +30,8 @@ export const picture = (symbol, color = '') =>
   `<svg viewBox="-24 -24 48 48" aria-hidden="true"${color && ` style="color:${color}"`}><use href="#i-${symbol}"/></svg>`;
 export const setPicture = (svg, symbol) => svg.firstElementChild.setAttribute('href', `#i-${symbol}`);
 
-/** Scales the drawing, made in design units, to the size of its box. */
+/** Scales the drawing, made in design units, to the size of its box. With zoom, because browsers may stretch a transformed one like a photo. */
 export function fit(box, width) {
   const inner = box.firstElementChild;
-  new ResizeObserver(([entry]) => { inner.style.transform = `scale(${entry.contentRect.width / width})`; }).observe(box);
+  new ResizeObserver(([entry]) => { inner.style.zoom = entry.contentRect.width / width; }).observe(box);
 }

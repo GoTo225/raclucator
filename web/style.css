@@ -95,7 +95,7 @@ main { flex: 1; min-height: 0; overflow: auto; isolation: isolate; }
 .move, .in { inset: 0; }
 .move { transform-origin: 164px 150px; }
 /* food may rise over the back rim, but not poke through the front one */
-.in { clip-path: path('M46 0H274V126.4L273.2 132.2L270.8 137.8L242.9 185.6L238.9 190.9L233.5 195.7L226.9 199.8L219.2 203.2L210.7 205.6L201.6 207.2L192.2 207.7L182.9 207.2L173.8 205.7L81.6 185L73.1 182.6L65.4 179.2L58.7 175.1L53.3 170.4L49.3 165.1L46.9 159.4L46 153.6Z'); }
+.in { clip-path: polygon(11.79% 0.00%, 70.26% 0.00%, 70.26% 38.30%, 70.05% 40.06%, 69.44% 41.76%, 62.28% 56.24%, 61.26% 57.85%, 59.87% 59.30%, 58.18% 60.55%, 56.21% 61.58%, 54.03% 62.30%, 51.69% 62.79%, 49.28% 62.94%, 46.90% 62.79%, 44.56% 62.33%, 20.92% 56.06%, 18.74% 55.33%, 16.77% 54.30%, 15.05% 53.06%, 13.67% 51.64%, 12.64% 50.03%, 12.03% 48.30%, 11.79% 46.55%); }
 .piece > div, .side > div, .side > div > div { inset: 0; }
 #pan { --cheese: #FFC93C; --edge: #E09A12; --second: #F7EBCB; }
 #pan .blob *, #pan .drip *, #pan .drop *, #pan .puddle * { transition: fill .6s, stroke .6s; }

@@ -228,6 +228,30 @@ describe('Raclucator', { concurrency: 4 }, () => {
     await page.shot('wide-dark-list');
   });
 
+  check('the pan is as sharp on a big screen as when it rests', { width: 2560, height: 1300, scale: 1, plan: evening() }, async (page) => {
+    /** How much the brightness changes from one pixel to the next, in the lower part of the pan where no steam is. */
+    const sharpness = async () => {
+      const { data } = await page.tell('Page.captureScreenshot', { format: 'png' });
+      return page.js(async (data) => {
+        const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+        const { x, y, width, height } = $('#pan').getBoundingClientRect();
+        const canvas = new OffscreenCanvas(width, height / 2).getContext('2d');
+        canvas.drawImage(image, -x, -y - height / 3);
+        const pixels = canvas.getImageData(0, 0, width, height / 2).data;
+        let sum = 0;
+        for (let i = 4; i < pixels.length; i += 4) sum += (pixels[i + 1] - pixels[i - 3]) ** 2;
+        return sum;
+      }, data);
+    };
+    await sleep(3500);
+    await page.shot('big-screen');
+    const moving = await sharpness();
+    await page.js(() => { $$('#pan *').forEach((el) => { el.style.animation = 'none'; }); });
+    await sleep(300);
+    const resting = await sharpness();
+    assert.ok(moving > 0.95 * resting, `${Math.round((100 * moving) / resting)} % as sharp`);
+  });
+
   check('with less motion, everything is there at once', { calm: true, plan: evening() }, async (page) => {
     await page.tap('#open-guests');
     await page.until('all guests', () => $$('.seat.melted').length === 6);
