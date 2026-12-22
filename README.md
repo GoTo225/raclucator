@@ -77,5 +77,8 @@ npm start
 npm test
 ```
 
-More is in [`web/README.md`](web/README.md). The headline font is Bricolage Grotesque, under the
-[SIL Open Font License](web/fonts/OFL.txt).
+More is in [`web/README.md`](web/README.md).
+
+## License
+
+[MIT](LICENSE). The headline font, Bricolage Grotesque, has its own: the [SIL Open Font License](web/fonts/OFL.txt).
