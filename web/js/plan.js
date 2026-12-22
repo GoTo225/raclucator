@@ -1,4 +1,4 @@
-// The calculation, the same as model/RaclettePlan.kt in the Android app. A plan is plain data and never changes.
+// The calculation. A plan is plain data and never changes.
 
 /** Foods of one kind share this many grams per adult between them, unless the formula says otherwise. */
 export const GRAMS = { cheese: 200, potatoes: 250, vegetables: 180, meat: 120, tofu: 100, pickles: 60, bread: 60, eggs: 60, salad: 40, dip: 60, topping: 20 };

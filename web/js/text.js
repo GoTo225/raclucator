@@ -1,4 +1,4 @@
-// All texts, as in the Android app's strings.xml.
+// All texts, in both languages.
 const count = (n, one, other) => `${n} ${n === 1 ? one : other}`;
 
 const en = {

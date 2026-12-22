@@ -1,4 +1,4 @@
-// The same cases as RaclettePlanTest.kt in the Android app.
+// The calculation, case by case.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { pollMessage } from '../js/message.js';

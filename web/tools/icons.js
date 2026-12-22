@@ -1,4 +1,4 @@
-// Makes the icons from ../design/app-icon.svg, the icon of the Android app. Needs Chrome or Edge (or set CHROME).
+// Makes the icons from ../design/app-icon.svg. Needs Chrome or Edge (or set CHROME).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
